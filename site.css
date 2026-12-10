@@ -1,0 +1,218 @@
+/* «Жасмин» – стиль AYOCIN: крем и эспрессо, монументальное слово, тёплые полосы, таблетка 20 px */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a, button { touch-action: manipulation; }
+[id] { scroll-margin-top: 88px; }
+
+.v-page {
+  background: var(--v-canvas);
+  color: var(--v-ink);
+  font-family: var(--v-font-text);
+  font-size: 18px;
+  line-height: 1.55;
+}
+.v-page a { color: inherit; }
+.v-page :focus-visible { outline: 2px solid var(--v-ink); outline-offset: 3px; border-radius: 4px; }
+.band-night :focus-visible { outline-color: var(--v-canvas); }
+
+.wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+
+h1, h2 { font-family: var(--v-font-display); font-weight: 500; line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(32px, 3.4vw, 44px); }
+h2 { font-size: clamp(32px, 3.6vw, 48px); }
+p { margin: 0; text-wrap: pretty; }
+
+/* метки на тонких линиях – по стилю, моноширинный, строчными */
+.tag {
+  display: block;
+  font-family: var(--v-font-mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--v-ink-soft);
+  border-top: 1px solid currentColor;
+  padding-top: 8px;
+  margin-bottom: 6px;
+}
+
+/* кнопки-таблетки */
+.pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 12px 28px;
+  border-radius: 20px; border: 1px solid var(--v-ink);
+  font: 500 17px/1.2 var(--v-font-text);
+  text-decoration: none; text-align: center;
+  transition: background-color .2s, color .2s;
+}
+.pill-fill { background: var(--v-accent); color: var(--v-accent-ink) !important; }
+.pill-fill:hover { background: #4a3c35; }
+.pill-line { background: transparent; color: var(--v-ink); }
+.pill-line:hover { background: rgba(46, 37, 33, 0.08); }
+
+/* шапка */
+.head { position: sticky; top: 0; z-index: 20; background: var(--v-stone); border-bottom: 1px solid rgba(46, 37, 33, 0.18); }
+.head-in { display: flex; align-items: center; gap: 28px; min-height: 72px; }
+.logo { font: 600 26px/1 var(--v-font-display); text-decoration: none; letter-spacing: 0.01em; }
+.nav { display: flex; gap: 22px; margin-left: auto; font-size: 16px; }
+.nav a { text-decoration: none; padding: 12px 0; }
+.nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.head-call { min-height: 44px; padding: 8px 22px; font-size: 16px; }
+
+/* первый экран */
+.hero { background: var(--v-stone); padding: 24px 0 72px; overflow: hidden; }
+.hero-word {
+  font-family: var(--v-font-display); font-weight: 500;
+  font-size: clamp(86px, 21.5vw, 300px);
+  line-height: 0.8; letter-spacing: -0.035em;
+  text-align: center; margin: 0;
+  position: relative; z-index: 1;
+  animation: rise 1s cubic-bezier(.2, .7, .2, 1) both;
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1fr minmax(280px, 400px) 1fr;
+  gap: 40px; align-items: end;
+  margin-top: -0.55vw;
+}
+.hero-photo { margin: 0; position: relative; z-index: 2; margin-top: max(-4.5vw, -60px); animation: rise 1s .15s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-photo img { border-radius: 10px; width: 100%; }
+.hero-text { display: grid; gap: 18px; padding-bottom: 8px; }
+.lead { font-size: 19px; max-width: 34ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.hero-facts { list-style: none; margin: 0; padding: 0 0 8px; display: grid; gap: 22px; font-size: 18px; }
+.hero-facts b { font: 600 28px/1 var(--v-font-display); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-word, .hero-photo { animation: none; } }
+
+/* полосы разделов */
+.sec { padding: 104px 0; }
+.band { padding: 104px 0; }
+.band-peach { background: var(--v-peach); }
+.band-day { background: var(--v-day); }
+.band-night { background: var(--v-night); color: var(--v-canvas); }
+.band-night .tag, .band-night .sec-head p { color: rgba(252, 246, 236, 0.78); }
+
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: 48px; }
+.sec-head p { max-width: 52ch; color: var(--v-ink-soft); }
+
+/* к дате и часу */
+.date { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px 72px; }
+.date-head { display: grid; gap: 40px; align-content: start; }
+.big-quote { margin: 0; }
+.big-quote p { font: 500 clamp(30px, 3.2vw, 44px)/1.1 var(--v-font-display); max-width: 20ch; }
+.big-quote footer { margin-top: 16px; font-size: 16px; color: var(--v-ink-soft); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; align-content: start; }
+.steps p { font-size: 19px; max-width: 40ch; }
+.date-call { grid-column: 2; justify-self: start; }
+
+/* букеты */
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 20px; }
+.grid li { display: grid; gap: 10px; }
+.grid img { border-radius: 10px; aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+.grid span, .fest span { font-size: 16px; border-top: 1px solid currentColor; padding-top: 8px; }
+.wide { margin: 56px 0 0; }
+.wide img { border-radius: 10px; width: 100%; }
+.wide figcaption { margin-top: 10px; font-size: 16px; color: var(--v-ink-soft); }
+
+/* праздники */
+.fest { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 20px; }
+.fest li { display: grid; gap: 10px; align-content: start; }
+.fest img { border-radius: 10px; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.fest-d { grid-column: 1 / -1; grid-template-columns: 2fr 1fr; align-items: end; }
+.fest-d img { aspect-ratio: 16 / 9; }
+.fest-d span { align-self: end; }
+
+/* магазин */
+.shop { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; align-items: center; }
+.shop-photo { margin: 0; }
+.shop-photo img { border-radius: 10px; }
+.lines { list-style: none; margin: 32px 0 0; padding: 0; }
+.lines li { border-top: 1px solid rgba(46, 37, 33, 0.3); padding: 14px 0; max-width: 56ch; }
+
+/* отзывы */
+.revs { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 20px; }
+.rev { margin: 0; background: var(--v-canvas); border-radius: 10px; padding: 28px; display: grid; gap: 18px; align-content: space-between; }
+.rev p { font-size: 18px; }
+.rev footer { font-size: 15px; color: var(--v-ink-soft); }
+.rev-main { grid-row: span 2; }
+.rev-main p { font: 500 clamp(26px, 2.4vw, 34px)/1.15 var(--v-font-display); }
+.revs .rev:nth-child(4) { grid-column: 2 / 4; }
+.more { display: inline-block; margin-top: 28px; padding: 12px 0; font-weight: 500; text-underline-offset: 4px; }
+
+/* контакты */
+.contacts { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: end; }
+.c-list { margin: 36px 0 0; }
+.c-row { display: grid; grid-template-columns: 160px 1fr; gap: 16px; border-top: 1px solid rgba(46, 37, 33, 0.3); padding: 16px 0; }
+.c-row dt { font-family: var(--v-font-mono); font-size: 14px; color: var(--v-ink-soft); padding-top: 3px; }
+.c-row dd { margin: 0; font-size: 19px; }
+.c-row a { text-underline-offset: 4px; }
+.c-side { display: grid; gap: 12px; }
+
+/* подвал */
+.foot { background: var(--v-night); color: rgba(252, 246, 236, 0.85); padding: 56px 0 64px; font-size: 15px; }
+.foot-name { font: 600 32px/1 var(--v-font-display); color: var(--v-canvas); margin-bottom: 14px; }
+.foot p { max-width: 80ch; }
+.legal { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(252, 246, 236, 0.2); display: grid; gap: 6px; }
+.foot a { color: var(--v-canvas); text-underline-offset: 3px; }
+
+/* нижняя панель связи на телефоне */
+.dock { display: none; }
+
+@media (max-width: 1000px) {
+  .nav { display: none; }
+  .head-call { margin-left: auto; }
+  .hero-grid { grid-template-columns: 1fr 1fr; }
+  .hero-photo { grid-column: 1 / -1; grid-row: 1; max-width: 440px; justify-self: center; width: 100%; }
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  .revs { grid-template-columns: 1fr 1fr; }
+  .rev-main { grid-row: auto; grid-column: 1 / -1; }
+  .revs .rev:nth-child(4) { grid-column: auto; }
+}
+
+@media (max-width: 720px) {
+  .v-page { font-size: 17px; }
+  .wrap { width: calc(100% - 32px); }
+  [id] { scroll-margin-top: 72px; }
+  .head-in { min-height: 60px; }
+  .head-call { display: none; }
+  .hero { padding: 16px 0 48px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .hero-photo { max-width: none; margin-top: -10px; }
+  .hero-photo img { aspect-ratio: 4 / 4.2; object-fit: cover; object-position: 50% 70%; }
+  .actions .pill { width: 100%; }
+  .hero-facts { gap: 16px; }
+  .sec, .band { padding: 72px 0; }
+  .sec-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
+  .date { grid-template-columns: 1fr; gap: 40px; }
+  .date-call { grid-column: auto; width: 100%; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+  .fest { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+  .fest-a { grid-column: 1 / -1; }
+  .fest-d { grid-template-columns: 1fr; }
+  .shop { grid-template-columns: 1fr; gap: 32px; }
+  .revs { grid-template-columns: 1fr; }
+  .rev { padding: 22px; }
+  .contacts { grid-template-columns: 1fr; gap: 32px; }
+  .c-row { grid-template-columns: 1fr; gap: 4px; }
+  .c-side .pill { width: 100%; }
+  .foot { padding-bottom: 120px; }
+  .dock {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: var(--v-canvas); border-top: 1px solid rgba(46, 37, 33, 0.2);
+    transform: translateY(110%); transition: transform .25s;
+  }
+  .dock.on { transform: none; }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) { .dock { transition: none; } }
+
+/* новогодний блок: текст справа от фото */
+.fest-note { display: grid; gap: 16px; align-content: end; justify-items: start; border-top: 1px solid rgba(252, 246, 236, 0.4); padding-top: 16px; }
+.fest-note h3 { margin: 0; font: 500 32px/1.05 var(--v-font-display); }
+.fest-note p { color: rgba(252, 246, 236, 0.85); max-width: 36ch; }
+.pill-light { border-color: var(--v-canvas); color: var(--v-canvas); }
+.pill-light:hover { background: rgba(252, 246, 236, 0.12); }
+@media (max-width: 720px) { .fest-note .pill { width: 100%; justify-self: stretch; } }
+.fest-d { column-gap: 40px; }
